@@ -1,0 +1,18 @@
+# Local run: docker compose up --build   ->  http://localhost:8080
+services:
+  backend:
+    build: ./Backend_App
+    restart: unless-stopped
+    volumes:
+      - tracker-data:/data
+
+  frontend:
+    build: ./Frontend_App
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  tracker-data:

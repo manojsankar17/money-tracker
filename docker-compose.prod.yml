@@ -1,0 +1,18 @@
+# Used on the server by the CD pipeline. IMAGE_PREFIX looks like ghcr.io/your-github-username
+services:
+  backend:
+    image: ${IMAGE_PREFIX}/tracker-backend:latest
+    restart: unless-stopped
+    volumes:
+      - tracker-data:/data
+
+  frontend:
+    image: ${IMAGE_PREFIX}/tracker-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  tracker-data:
